@@ -1,0 +1,27 @@
+.container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 30px;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.square-grid {
+    height: 702px;
+    width: 702px;
+    border: 2px solid black;
+    display: grid;
+    grid-template-columns: repeat(3, 234px);
+    grid-template-rows: repeat(3, 234px);
+    
+}
+
+.play-btn {
+    width: 130px;
+    background-color: rgb(80, 154, 80);
+    font-size: 25px;
+    height: 75px;
+    border-radius: 10px;
+}

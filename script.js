@@ -10,6 +10,7 @@ const game = (() => {
   function switchTurn() {
   isXTurn = !isXTurn;
   }
+
   const move = (i) => {
     if (isXTurn) {
       grid[i] = "X";
@@ -89,4 +90,14 @@ const game = (() => {
 
   return { play };
 })();
+
+const domLoader = (() => {
+  const grid = document.querySelector(".square-grid")
+  for (let i = 0; i < 9; i++) {
+    const square = document.createElement("button");
+    grid.appendChild(square);
+  }
+})(); 
+
+
 
