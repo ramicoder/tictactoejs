@@ -1,8 +1,5 @@
 
 const game = (() => {
-
-  let XScore = 0;
-  let OScore = 0;
   let isXTurn = true;
   const grid = new Array(9).fill("");
   let moves = 0;
@@ -92,31 +89,37 @@ const domLoader = (() => {
   const grid = document.querySelector(".square-grid");
   const buttons = document.querySelector(".buttons");
   const squares = [];
+  const input1st = document.getElementById("player1");
+  const input2nd = document.getElementById("player2");
   playBtn.addEventListener("click", () => {
-    for (let i = 0; i < 9; i++) {
-      const square = document.createElement("button");
-      grid.appendChild(square);
-      square.id = i;
-      squares.push(square);
-      square.style.fontSize = "70px";
-      square.addEventListener("click", () => {
-        square.textContent = game.move(square.id);
-        const result = game.checkWin();
-        square.disabled = true;  
+    if (!((/^[a-zA-Z]+$/.test(input1st.value)) && (/^[a-zA-Z]+$/.test(input2nd.value)))) {
+      alert("Names must only contain letters.")
+    } else {
 
-        if (result) {
-          resetBoard();
-          alert(`${result} wins!`);
-        } 
-        if (game.checkdraw()) {
-          resetBoard();
-          alert("Draw!");
-        }
-      });
-    }
-    playBtn.disabled = true;
+        for (let i = 0; i < 9; i++) {
+          const square = document.createElement("button");
+          grid.appendChild(square);
+          square.id = i;
+          squares.push(square);
+          square.style.fontSize = "70px";
+          square.addEventListener("click", () => {
+            square.textContent = game.move(square.id);
+            const result = game.checkWin();
+            square.disabled = true;  
     
-  })
+            if (result) {
+              resetBoard();
+              alert(`${result} wins!`);
+            } 
+            if (game.checkdraw()) {
+              resetBoard();
+              alert("Draw!");
+            }
+          });
+        }
+        playBtn.disabled = true;
+      }   
+  });
 
   function resetBoard(){
     game.resetRound();

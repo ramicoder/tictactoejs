@@ -25,7 +25,11 @@
     height: 75px;
     border-radius: 10px;
 }
-
+input {
+    font-size: 19px;
+    padding: 5px;
+    width: 150px;
+}
 button:disabled {
     border: 2px solid black;
     color: #000000;
