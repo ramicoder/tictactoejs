@@ -1,4 +1,3 @@
-
 const game = (() => {
   let isXTurn = true;
   const grid = new Array(9).fill("");
@@ -21,26 +20,26 @@ const game = (() => {
   }
 
   function checkWin() {
-    if ((grid[0] && grid[0] === grid[1] && grid[0] === grid[2]) || 
-      (grid[0] && grid[0] === grid[3] && grid[0] === grid[6]) || 
+    if ((grid[0] && grid[0] === grid[1] && grid[0] === grid[2]) ||
+      (grid[0] && grid[0] === grid[3] && grid[0] === grid[6]) ||
       (grid[0] && grid[0] === grid[4] && grid[0] === grid[8])) {
-        return grid[0];
-      }
+      return grid[0];
+    }
 
     if (grid[1] && grid[1] === grid[4] && grid[1] === grid[7]) {
-        return grid[1];
-      }
+      return grid[1];
+    }
     if ((grid[2] && grid[2] === grid[4] && grid[2] === grid[6]) ||
-        (grid[2] && grid[2] === grid[5] && grid[2] === grid[8])) {
-          return grid[2];
-        }
+      (grid[2] && grid[2] === grid[5] && grid[2] === grid[8])) {
+      return grid[2];
+    }
 
     if (grid[3] && grid[3] === grid[4] && grid[3] === grid[5]) {
-          return grid[3];
-        }
+      return grid[3];
+    }
     if (grid[6] && grid[6] === grid[7] && grid[6] === grid[8]) {
-          return grid[6];
-        }
+      return grid[6];
+    }
 
     return false;
   }
@@ -88,46 +87,90 @@ const domLoader = (() => {
   const playBtn = document.querySelector(".play-btn");
   const grid = document.querySelector(".square-grid");
   const buttons = document.querySelector(".buttons");
+  const msg = document.createElement("p");
+  msg.classList.add("message");
+  const container = document.querySelector(".container");
+  container.appendChild(msg);
+  
   const squares = [];
   const input1st = document.getElementById("player1");
   const input2nd = document.getElementById("player2");
-  playBtn.addEventListener("click", () => {
-    if (!((/^[a-zA-Z]+$/.test(input1st.value)) && (/^[a-zA-Z]+$/.test(input2nd.value)))) {
-      alert("Names must only contain letters.")
-    } else {
+  let first;
+  let second;
+  
+  function createPlayer(theName, letter) {
+    const name = theName;
+    const turn = letter;
 
-        for (let i = 0; i < 9; i++) {
-          const square = document.createElement("button");
-          grid.appendChild(square);
-          square.id = i;
-          squares.push(square);
-          square.style.fontSize = "70px";
-          square.addEventListener("click", () => {
-            square.textContent = game.move(square.id);
-            const result = game.checkWin();
-            square.disabled = true;  
-    
-            if (result) {
-              resetBoard();
-              alert(`${result} wins!`);
-            } 
-            if (game.checkdraw()) {
-              resetBoard();
-              alert("Draw!");
-            }
-          });
-        }
+    const getName = () => name;
+    const getTurn = () => turn;
+
+    return { getName, getTurn };
+  }
+
+  function createBoard() {
+    for (let i = 0; i < 9; i++) {
+      const square = document.createElement("button");
+      grid.appendChild(square);
+      square.id = i;
+      squares.push(square);
+      square.style.fontSize = "70px";
+      square.addEventListener("click", () => {
+        square.textContent = game.move(square.id);
+        const result = game.checkWin();
+        square.disabled = true;
         playBtn.disabled = true;
-      }   
-  });
 
-  function resetBoard(){
-    game.resetRound();
-    for (let square of squares) {
-      square.disabled = false;
-      square.textContent = "";
+        if (result == "X") {
+          disableSquares();
+          msg.textContent = `${first.getName()} wins!`; 
+            playBtn.textContent = "Play Again?";
+            playBtn.disabled = false;
+        } else if (result == "O") {
+          disableSquares();
+          msg.textContent = `${second.getName()} wins!`;           
+            playBtn.textContent = "Play Again?";
+            playBtn.disabled = false;            
+        }
+        if (game.checkdraw()) {
+          disableSquares();
+          msg.textContent = "Draw!";            
+            playBtn.textContent = "Play Again?";
+            playBtn.disabled = false;           
+        }
+      });
+    }
+    disableSquares();
+  }
+
+  createBoard();
+  const startGame = () => {
+    if (!((/^[a-zA-Z]+$/.test(input1st.value)) && (/^[a-zA-Z]+$/.test(input2nd.value)))) {
+      alert("Fields cannot be empty and must only contain letters.")
+    } else {
+      resetBoard();
+      first = createPlayer(input1st.value, "X");
+      second = createPlayer(input2nd.value, "O");    
     }
   }
+
+  playBtn.addEventListener("click", startGame);
+
+  function resetBoard() {
+    msg.textContent = "";
+    game.resetRound();
+    for (let square of squares) {
+      square.textContent = "";
+      square.disabled = false;
+    }
+  }
+
+  function disableSquares() {
+    for (let square of squares) {
+      square.disabled = true;
+    }
+  }
+  
 })();
 
 
