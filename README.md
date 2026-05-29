@@ -1,6 +1,6 @@
 # ❌⭕ Tic-Tac-Toe
 
-## Live Preview:  *[https://your-username.github.io/tic-tac-toe](https://ramicoder.github.io/tictactoejs/)*
+## Live Preview:  *https://ramicoder.github.io/tictactoejs/*
 
 ## 📖 Overview
 A classic, browser-based Tic-Tac-Toe game built entirely with Vanilla JavaScript, HTML, and CSS. This project was developed with a strong focus on clean architecture, specifically utilizing **Factory Functions** and the **Module Pattern (IIFEs)** to keep the global scope clean and game logic encapsulated.
