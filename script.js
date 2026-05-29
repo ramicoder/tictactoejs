@@ -56,31 +56,12 @@ const game = (() => {
     moves = 0;
   }
 
-  function resetScores() {
-    XScore = 0;
-    OScore = 0;
-  }
-
-  const play = () => {
-    for (let i = 0; i < 3; i++) {
-      playRound();
-    }
-    if (XScore > OScore) {
-      console.log("X wins!");
-    } else if (XScore < OScore) {
-      console.log("O wins!");
-    } else {
-      console.log("Draw!")
-    }
-    resetScores();
-  }
-
   const getChar = () => {
     if (isXTurn) return "X";
     return "O";
   }
 
-  return { play, getChar, switchTurn, move, resetRound, checkWin, checkdraw };
+  return { getChar, switchTurn, move, resetRound, checkWin, checkdraw };
 })();
 
 const domLoader = (() => {
